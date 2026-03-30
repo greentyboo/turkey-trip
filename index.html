@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turkey Trip — 22-30 Aug 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#F5F0E8;--ink:#1A1A1A;--terracotta:#C4633E;--sea:#1B6B7D;--gold:#C5A55A;--cream:#FDF9F3;--mist:#E8E2D6;--deep:#0D3B44}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(180deg,var(--deep) 0%,var(--sea) 60%,#2A8E9A 100%);color:white;text-align:center;padding:40px 20px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 30% 80%,rgba(197,165,90,0.15) 0%,transparent 60%),radial-gradient(ellipse at 70% 20%,rgba(255,255,255,0.05) 0%,transparent 50%)}
+.hero *{position:relative;z-index:1}
+.hero-label{font-weight:500;letter-spacing:4px;text-transform:uppercase;font-size:12px;opacity:0.7;margin-bottom:24px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(48px,10vw,96px);font-weight:400;line-height:1.05;margin-bottom:16px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-date{font-size:18px;font-weight:300;opacity:0.8;margin-bottom:40px;letter-spacing:1px}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.hero-stat{text-align:center}
+.hero-stat .num{font-family:'Playfair Display',serif;font-size:36px;color:var(--gold)}
+.hero-stat .label{font-size:11px;text-transform:uppercase;letter-spacing:2px;opacity:0.6}
+.section{max-width:800px;margin:0 auto;padding:60px 24px}
+.section-label{font-size:11px;text-transform:uppercase;letter-spacing:3px;color:var(--terracotta);font-weight:600;margin-bottom:12px}
+.section h2{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,42px);font-weight:400;margin-bottom:24px;line-height:1.2}
+.overview-bar{background:var(--ink);color:white;padding:40px 24px}
+.overview-bar .inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:24px;text-align:center}
+.overview-bar .item-label{font-size:10px;text-transform:uppercase;letter-spacing:2px;opacity:0.5;margin-bottom:4px}
+.overview-bar .item-value{font-family:'Playfair Display',serif;font-size:20px}
+.day-card{background:white;border-radius:16px;padding:32px;margin-bottom:24px;box-shadow:0 2px 20px rgba(0,0,0,0.04);border:1px solid var(--mist)}
+.day-header{display:flex;align-items:baseline;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.day-num{font-family:'Playfair Display',serif;font-size:14px;color:var(--sea);font-weight:700;text-transform:uppercase;letter-spacing:2px}
+.day-title{font-family:'Playfair Display',serif;font-size:24px}
+.day-location{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:var(--terracotta);font-weight:500}
+.timeline-item{padding-left:24px;border-left:2px solid var(--mist);margin-bottom:20px;position:relative}
+.timeline-item::before{content:'';position:absolute;left:-5px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--sea)}
+.timeline-time{font-size:12px;font-weight:600;color:var(--sea);text-transform:uppercase;letter-spacing:1px}
+.timeline-title{font-weight:600;margin:4px 0;font-size:15px}
+.timeline-desc{font-size:14px;color:#555;line-height:1.5}
+.tip{background:linear-gradient(135deg,#FFF8ED,#FDF5E6);border-left:3px solid var(--gold);padding:12px 16px;margin-top:8px;border-radius:0 8px 8px 0;font-size:13px;color:#6B5A3E}
+.tip::before{content:'TIP: ';font-weight:600}
+.veg{background:linear-gradient(135deg,#F0F8ED,#E8F5E2);border-left:3px solid #5A9E4B;padding:12px 16px;margin-top:8px;border-radius:0 8px 8px 0;font-size:13px;color:#3E6B35}
+.veg::before{content:'VEGGIE: ';font-weight:600}
+.weather-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:24px 0}
+.weather-card{background:white;border-radius:12px;padding:20px;border:1px solid var(--mist);text-align:center}
+.weather-card h4{font-family:'Playfair Display',serif;font-size:18px;margin-bottom:8px}
+.weather-card .temp{font-family:'Playfair Display',serif;font-size:28px;color:var(--terracotta);margin:8px 0}
+.weather-card .detail{font-size:13px;color:#666;line-height:1.5}
+.budget-table{width:100%;border-collapse:collapse;margin:24px 0}
+.budget-table th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:2px;color:#999;padding:8px 0;border-bottom:2px solid var(--mist)}
+.budget-table td{padding:14px 0;border-bottom:1px solid var(--mist);font-size:15px;vertical-align:top}
+.budget-table td:last-child{text-align:right;font-weight:600;font-family:'Playfair Display',serif;font-size:17px;white-space:nowrap}
+.budget-total{background:var(--ink);color:white;border-radius:12px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap;gap:12px}
+.budget-total .label{font-size:14px;opacity:0.7}
+.budget-total .amount{font-family:'Playfair Display',serif;font-size:32px;color:var(--gold)}
+.checklist{list-style:none;margin:24px 0}
+.checklist li{padding:12px 0;border-bottom:1px solid var(--mist);font-size:14px;display:flex;gap:12px;align-items:flex-start}
+.checklist li::before{content:'\2610';font-size:18px;flex-shrink:0;color:var(--sea)}
+.check-priority{background:var(--terracotta);color:white;font-size:10px;padding:2px 8px;border-radius:4px;text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-left:8px;white-space:nowrap;display:inline-block}
+.flight-box{background:white;border-radius:12px;padding:20px;border:1px solid var(--mist);margin-bottom:12px}
+.flight-box h4{font-size:14px;font-weight:600;margin-bottom:6px}
+.flight-box p{font-size:13px;color:#666;line-height:1.5}
+.footer{text-align:center;padding:60px 24px;background:var(--ink);color:white}
+.footer h2{font-family:'Playfair Display',serif;font-size:32px;font-weight:400;margin-bottom:8px}
+.footer p{opacity:0.5;font-size:13px}
+.divider{width:60px;height:2px;background:var(--gold);margin:40px auto}
+@media(max-width:600px){.day-card{padding:24px 20px}.hero-stats{gap:24px}.overview-bar .inner{grid-template-columns:repeat(2,1fr)}.budget-total{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">The Itinerary</div>
+  <h1>9 friends.<br><em>Turkey.</em></h1>
+  <div class="hero-date">22 &ndash; 30 August 2026 &middot; 9 Days</div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">3</div><div class="label">Cities</div></div>
+    <div class="hero-stat"><div class="num">1</div><div class="label">Private Gulet</div></div>
+    <div class="hero-stat"><div class="num">9</div><div class="label">Friends</div></div>
+    <div class="hero-stat"><div class="num">~$2,200</div><div class="label">All-in PP</div></div>
+  </div>
+</div>
+
+<div class="overview-bar">
+  <div class="inner">
+    <div><div class="item-label">Route</div><div class="item-value">Istanbul &rarr; Antalya &rarr; Kas</div></div>
+    <div><div class="item-label">Istanbul</div><div class="item-value">3 Nights</div></div>
+    <div><div class="item-label">Antalya</div><div class="item-value">2 Nights</div></div>
+    <div><div class="item-label">Kas &amp; Coast</div><div class="item-value">3 Nights</div></div>
+    <div><div class="item-label">Fly Home</div><div class="item-value">From Antalya or IST</div></div>
+  </div>
+</div>
+
+<!-- WEATHER -->
+<div class="section">
+  <div class="section-label">What to Expect</div>
+  <h2>August in Turkey</h2>
+  <p style="color:#666;font-size:15px;margin-bottom:20px;">Late August is peak summer. It's hot, dry, and the sea is perfect. You'll barely see a cloud.</p>
+  <div class="weather-grid">
+    <div class="weather-card">
+      <h4>Istanbul</h4>
+      <div class="temp">28&ndash;33&deg;C</div>
+      <div class="detail">Warm and humid. Evenings stay around 22&deg;C. Bosphorus breezes help. 13+ hours of daylight. Virtually no rain.</div>
+    </div>
+    <div class="weather-card">
+      <h4>Antalya &amp; Kas</h4>
+      <div class="temp">30&ndash;35&deg;C</div>
+      <div class="detail">Properly hot. Sea temperature around 28&ndash;29&deg;C &mdash; bath-warm. Zero rain. UV is intense; sunscreen is non-negotiable. Evenings drop to a comfortable 22&deg;C.</div>
+    </div>
+    <div class="weather-card">
+      <h4>On the Water</h4>
+      <div class="temp">29&deg;C sea</div>
+      <div class="detail">Mediterranean is at its warmest. Crystal clear visibility for snorkelling. Gulet day will be perfect. Bring polarised sunglasses to see the sea floor.</div>
+    </div>
+  </div>
+  <p style="color:#666;font-size:14px;margin-top:16px;line-height:1.7;"><strong>What to pack:</strong> Light breathable clothes, swimwear (multiple), good sunscreen (SPF 50), sunglasses, a hat, comfortable walking shoes for cobblestone streets, and a light long-sleeve layer for evening boats and mosque visits. Women will need a headscarf for Hagia Sophia (or buy one at the entrance for a couple of dollars).</p>
+
+  <div class="divider"></div>
+
+  <!-- ROUTE -->
+  <div class="section-label">The Route</div>
+  <h2>Istanbul &rarr; Antalya &rarr; Lycian Coast &rarr; Kas &rarr; Home</h2>
+  <p style="color:#666;font-size:15px;margin-bottom:32px;">
+    Three nights in Istanbul for the city magic, food, history, and nightlife. Fly to Antalya (1hr 10min). Two nights exploring the old town, beaches, and the gulet day. Then drive the stunning D400 coastal road to Kas for the final stretch &mdash; the Sunken City, Kaputas Beach, and the best night swimming of your lives. Everyone flies home from wherever makes sense.
+  </p>
+
+  <!-- FLIGHTS NOTE 
+  <div style="background:linear-gradient(135deg,var(--deep),var(--sea));color:white;border-radius:16px;padding:32px;margin-bottom:32px;">
+    <h3 style="font-family:'Playfair Display',serif;font-size:20px;margin-bottom:12px;">Flights &mdash; Getting Everyone There &amp; Back</h3>
+    <p style="font-size:14px;line-height:1.7;opacity:0.9;margin-bottom:16px;">You're coming from <strong>London, Mumbai, San Francisco, and Los Angeles</strong>. The good news: Istanbul and Antalya are both major international hubs with excellent connections to all four cities. Here's the play:</p>
+    <div class="flight-box">
+      <h4 style="color:var(--ink);">London &rarr; Istanbul (in) / Antalya &rarr; London (out)</h4>
+      <p>Easiest route. Direct flights to Istanbul on Turkish Airlines, BA, and budget carriers. Direct Antalya&ndash;London flights on easyJet, Turkish Airlines, Pegasus. Multi-city return ~$150&ndash;350.</p>
+    </div>
+    <div class="flight-box">
+      <h4 style="color:var(--ink);">Mumbai &rarr; Istanbul (in) / Istanbul &rarr; Mumbai (out)</h4>
+      <p>Turkish Airlines flies direct Istanbul&ndash;Mumbai (~7 hours). No direct Antalya&ndash;Mumbai flights exist, so the Mumbai crew should fly Antalya &rarr; Istanbul (1hr, ~$40) then Istanbul &rarr; Mumbai direct. Or simply fly in and out of Istanbul. Multi-city return ~$350&ndash;600.</p>
+    </div>
+    <div class="flight-box">
+      <h4 style="color:var(--ink);">San Francisco &amp; Los Angeles &rarr; Istanbul (in) / Istanbul (out)</h4>
+      <p>Turkish Airlines flies direct SFO&ndash;Istanbul and LAX&ndash;Istanbul (~13hrs). No direct US&ndash;Antalya flights, so the US crew should do the same: fly Antalya &rarr; Istanbul (1hr, ~$40) on the last day, then connect home. Multi-city or round-trip from IST ~$600&ndash;900.</p>
+    </div>
+    <p style="font-size:13px;line-height:1.6;opacity:0.8;margin-top:12px;"><strong>Bottom line:</strong> Everyone flies INTO Istanbul together on Day 1. On Day 9, the London crew can fly direct from Antalya. The Mumbai/SF/LA crew take a quick 1hr Antalya &rarr; Istanbul hop and connect home from there. Turkish Airlines via Istanbul is the common thread that makes this work for everyone.</p>
+  </div> -->
+
+  <!-- DAY 1 -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-num">Day 1 &middot; Sat 22 Aug</span>
+      <span class="day-title">Arrival &amp; First Night Magic</span>
+      <span class="day-location">Istanbul</span>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Afternoon</div>
+      <div class="timeline-title">Land at Istanbul Airport (IST) &amp; settle in</div>
+      <div class="timeline-desc">Get two Airbnbs side-by-side in <strong>Karakoy / Galata</strong> &mdash; the best base for your group. Hip, walkable, bars and restaurants everywhere, right on the water, close to everything. ~$80&ndash;120/night each. Grab an IstanbulKart at the airport for public transport.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Evening</div>
+      <div class="timeline-title">First dinner: Meyhane night in Beyoglu</div>
+      <div class="timeline-desc">Walk up through Galata to the Beyoglu backstreets. Find a traditional <strong>meyhane</strong> (Turkish tavern) &mdash; order a huge meze spread, raki, grilled fish. This is the quintessential Istanbul night: tiny plates keep coming, raki flows, conversation gets loud. Try the streets around Nevizade Sokak.</div>
+      <div class="veg">Turkish meze is a vegetarian paradise. Hummus, babaganoush, sigara boregi (feta cigars), mercimek kofte (lentil patties), dolma, muhammara, piyaz &mdash; easily 15+ veggie dishes before anyone even orders a main. Your veggie friend will eat better than everyone else in Turkey.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Late Night</div>
+      <div class="timeline-title">Bar hop along Istiklal Caddesi</div>
+      <div class="timeline-desc">The pedestrianised mile of Istiklal is buzzing. Duck into rooftop bars for Bosphorus views, or find live music spots in the side streets.</div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-num">Day 2 &middot; Sun 23 Aug</span>
+      <span class="day-title">Two Continents, One Appetite</span>
+      <span class="day-location">Istanbul</span>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Morning</div>
+      <div class="timeline-title">Private group food tour: Both sides of Istanbul</div>
+      <div class="timeline-desc">Book a <strong>private group food tour</strong> through Kadikoy (Asian side) &mdash; operators like Culinary Backstreets or Yummy Istanbul run brilliant ones (~$80&ndash;100pp, 4&ndash;6 hours). You'll try kofte, lahmacun, manti, pide, fresh fish, Turkish coffee brewed on sand, baklava, and dondurma. The Bosphorus ferry crossing between continents is included and it's spectacular.</div>
+      <div class="veg">Let the tour company know in advance. Turkish cuisine is naturally rich in vegetarian dishes &mdash; gozleme, manti can be cheese-filled, pide comes in spinach and cheese, and every stop will have multiple veggie options. Culinary Backstreets specifically asks about dietary needs.</div>
+      <div class="tip">Book Culinary Backstreets' "Two Markets, Two Continents" tour &mdash; it connects Karakoy and Kadikoy via ferry. It's legendary.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Afternoon</div>
+      <div class="timeline-title">Turkish Hammam &mdash; the group reset</div>
+      <div class="timeline-desc">This is a must-do. A 500-year-old Ottoman bathhouse ritual: you steam on heated marble, get scrubbed with a coarse mitt until five layers of dead skin come off, then doused in mountains of foam. You emerge feeling reborn. Go to <strong>Cagaloglu Hamami</strong> (1741, featured in "1000 Places to See Before You Die") or <strong>Kilic Ali Pasa Hamami</strong> in Tophane (beautifully restored, closer to Karakoy). ~$40&ndash;70pp for a traditional package. Men and women have separate sections in most hamams.</div>
+      <div class="tip">This is one of those experiences your group will talk about for years. The combination of the history, the vulnerability of it, and the post-hammam glow is genuinely bonding. Don't skip it.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Evening</div>
+      <div class="timeline-title">Rooftop dinner &amp; sunset drinks</div>
+      <div class="timeline-desc">Dinner at a rooftop spot in Karakoy or Beyoglu overlooking the Golden Horn. The sunset light on Istanbul is otherworldly. Then head out &mdash; this city goes until sunrise on Sunday nights.</div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-num">Day 3 &middot; Mon 24 Aug</span>
+      <span class="day-title">Old City, Deep History &amp; the Bazaars</span>
+      <span class="day-location">Istanbul</span>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Morning</div>
+      <div class="timeline-title">Hagia Sophia &amp; Blue Mosque</div>
+      <div class="timeline-desc">Walk across the Galata Bridge to Sultanahmet. <strong>Hagia Sophia</strong> first &mdash; this building was the largest cathedral in the world for nearly 1,000 years, then a mosque, then a museum, now a mosque again. Free entry, go early. Then the <strong>Blue Mosque</strong> across the square. For a group of intellectual people, these two buildings alone are worth the trip &mdash; they're the physical embodiment of civilisational collision.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Late Morning</div>
+      <div class="timeline-title">Basilica Cistern</div>
+      <div class="timeline-desc">The underground <strong>Basilica Cistern</strong> (~$15 entry) is extraordinary &mdash; a subterranean palace of 336 marble columns reflected in still water, built in 532 AD to store water for the Great Palace. Two columns have Medusa heads as bases, placed sideways and upside-down. The atmosphere is haunting and beautiful. This will appeal to the thinkers in the group.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Afternoon</div>
+      <div class="timeline-title">Grand Bazaar &amp; Spice Bazaar</div>
+      <div class="timeline-desc">The <strong>Grand Bazaar</strong> has 4,000+ shops across 61 covered streets &mdash; it's been in continuous operation since 1461. Don't buy anything in the first hour; just absorb the chaos. Come back for Turkish lamps, ceramics, leather, and spices. Haggling is expected. Then hit the <strong>Spice Bazaar</strong> for Turkish delight and saffron. Stock up on gifts.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Evening</div>
+      <div class="timeline-title">Balik ekmek + Bosphorus sunset cruise</div>
+      <div class="timeline-desc">Grab a <strong>balik ekmek</strong> (grilled fish sandwich) from the boats at Eminonu &mdash; the iconic Istanbul street food moment. Then take the cheap public ferry up the Bosphorus at golden hour (~$1.50pp). You'll pass Ottoman palaces, waterfront mansions (yalis), and the two bridges connecting Europe and Asia. This is the kind of moment where 9 friends sitting on a ferry deck watching two continents glow feels genuinely profound.</div>
+      <div class="veg">The veggie version of balik ekmek isn't really a thing, but the surrounding Eminonu stalls sell incredible simit (sesame bread rings), roasted corn, and stuffed mussels (midye dolma) &mdash; or grab a kumpir (loaded baked potato) nearby.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Late Night</div>
+      <div class="timeline-title">Final Istanbul night</div>
+      <div class="timeline-desc">Last night in the city. Galata backstreet bars, live music, rooftops. Early-ish night if you can manage it &mdash; you're flying south tomorrow.</div>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-num">Day 4 &middot; Tue 25 Aug</span>
+      <span class="day-title">Fly South &mdash; the Med Awaits</span>
+      <span class="day-location">Istanbul &rarr; Antalya</span>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Morning</div>
+      <div class="timeline-title">Fly Istanbul &rarr; Antalya</div>
+      <div class="timeline-desc">1hr 10min direct. Pegasus and AJet run multiple daily flights &mdash; book early for ~$30&ndash;60pp one-way.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Afternoon</div>
+      <div class="timeline-title">Check in &amp; beach</div>
+      <div class="timeline-desc">Stay in <strong>Kaleici</strong> (the old town) &mdash; boutique hotels inside Ottoman-era houses, gorgeous and affordable (~$40&ndash;60pp/night). Head straight to <strong>Mermerli Beach</strong> (crystal clear water, built into the old harbour walls) or <strong>Konyaalti Beach</strong> (7km stretch backed by the Taurus mountains).</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Evening</div>
+      <div class="timeline-title">Kaleici old town exploration + dinner</div>
+      <div class="timeline-desc">Antalya's old town at night is magical &mdash; narrow cobblestone alleys, Ottoman mansions, Roman walls, Hadrian's Gate lit up. Walk to the old harbour for dinner. Then bar-hop through the old town: Up Shot Bar, Tudors Pub for live bands, Sheffield Pub for craft beers. Smaller, friendlier, cheaper than Istanbul. <strong>Keep it relatively chill tonight &mdash; tomorrow is the gulet.</strong></div>
+    </div>
+  </div>
+
+  <!-- DAY 5 -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-num">Day 5 &middot; Wed 26 Aug</span>
+      <span class="day-title">GULET DAY &mdash; The Main Event</span>
+      <span class="day-location">Lycian Coast</span>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">8:00 AM</div>
+      <div class="timeline-title">Board your private gulet</div>
+      <div class="timeline-desc">A <strong>gulet</strong> is a traditional Turkish wooden sailing yacht &mdash; wide teak decks, cushioned sunbathing areas, shaded dining, and a crew including captain and cook. Board at Antalya or Kemer Marina for a full-day charter. Budget ~$150&ndash;200pp (approximately $1,400&ndash;1,800 total for the day with crew, cook, lunch, snorkelling gear, paddleboards, kayaks).</div>
+      <div class="tip">Moved this to the day BEFORE the big night out. You want to be fresh and clear-eyed for the gulet &mdash; this is the day you'll remember most.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Morning</div>
+      <div class="timeline-title">Sail to Phaselis Bay</div>
+      <div class="timeline-desc">First stop: <strong>Phaselis</strong> &mdash; an ancient Lycian-Roman port city between three bays, surrounded by pine forests. Swim in harbours Alexander the Great once used. Ruins meet the waterline. Snorkel over submerged ancient stones.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Midday</div>
+      <div class="timeline-title">Lunch on deck in a hidden cove</div>
+      <div class="timeline-desc">Your onboard cook prepares a full Turkish lunch &mdash; grilled fish, salads, meze, watermelon, fresh bread. Eat on deck anchored in a cove no road can reach. Jump off the boat into water so clear you see the bottom 15 metres down.</div>
+      <div class="veg">Let the gulet company know in advance. Turkish onboard cooking is naturally meze-heavy &mdash; the cook will prepare vegetarian dishes alongside the fish. Grilled halloumi, stuffed peppers, borek, rice, salads, and fruit are all standard.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Afternoon</div>
+      <div class="timeline-title">Ceneviz Harbour &amp; Moonlight Bay</div>
+      <div class="timeline-desc"><strong>Ceneviz (Genoese) Harbour</strong> &mdash; completely secluded, only accessible by sea, surrounded by cliffs and pine forests. Then <strong>Ayisigi (Moonlight) Bay</strong> for the final swim.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Sunset</div>
+      <div class="timeline-title">Golden hour sail back</div>
+      <div class="timeline-desc">The return as the sun drops behind the Taurus mountains is worth everything. BYO drinks for the journey back &mdash; crew will serve them. Back at marina by ~7pm.</div>
+    </div>
+  </div>
+
+  <!-- DAY 6 -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-num">Day 6 &middot; Thu 27 Aug</span>
+      <span class="day-title">Beach Day, Waterfalls &amp; the Big Night</span>
+      <span class="day-location">Antalya</span>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Morning</div>
+      <div class="timeline-title">Duden Waterfalls</div>
+      <div class="timeline-desc">The <strong>Lower Duden Waterfall</strong> drops directly into the Mediterranean from 40-metre cliffs. Spectacular. Then the <strong>Upper Duden Falls</strong> in a lush park where you walk behind the curtain of water. A good morning before a beach afternoon.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Midday &ndash; Afternoon</div>
+      <div class="timeline-title">Full beach day at Konyaalti</div>
+      <div class="timeline-desc">Proper beach day. Konyaalti is a 7km stretch with crystal Mediterranean water backed by mountains. Sunbeds, beach bar beers, water sports (~$20&ndash;30 each for parasailing or jet-ski). Soak up the sun before tonight.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Evening</div>
+      <div class="timeline-title">Seafood feast in Kaleici</div>
+      <div class="timeline-desc">Harbour restaurant &mdash; catch of the day, grilled octopus, endless meze. Fuel up properly.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Night</div>
+      <div class="timeline-title">Club Inferno &mdash; the big one</div>
+      <div class="timeline-desc"><strong>Club Inferno</strong> in Kemer (30 min taxi) &mdash; previously ranked in the world top 100 clubs. Open-air, 3,000 capacity, international DJs, dance until sunrise under the stars with the Mediterranean behind you. This is the night. Tomorrow you can sleep in and recover in the car to Kas.</div>
+      <div class="tip">Moved the big night to AFTER the gulet day so you're not on a boat with a hangover. Tomorrow is a scenic drive day &mdash; perfect recovery pace.</div>
+    </div>
+  </div>
+
+  <!-- DAY 7 -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-num">Day 7 &middot; Fri 28 Aug</span>
+      <span class="day-title">The Coastal Drive to Kas</span>
+      <span class="day-location">Antalya &rarr; Kas</span>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Late Morning</div>
+      <div class="timeline-title">Sleep in, then rent cars &amp; drive the D400</div>
+      <div class="timeline-desc">No rush today &mdash; recovery pace after last night. Rent 2&ndash;3 cars (~$25&ndash;35/day each) and drive the <strong>D400</strong> to <strong>Kas</strong> &mdash; one of the most beautiful coastal drives in the Mediterranean. ~3.5 hours but take your time. Stop at <strong>Olympos</strong> for a swim at the ancient ruins beach, and <strong>Cirali Beach</strong> (protected sea turtle nesting ground). If anyone doesn't want to drive, comfortable direct buses run from Antalya Otogar (~$8&ndash;12pp, 3.5hrs).</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Late Afternoon</div>
+      <div class="timeline-title">Arrive in Kas</div>
+      <div class="timeline-desc"><strong>Kas</strong> is special. A small bohemian coastal town with whitewashed houses, bougainvillea-draped streets, crystal harbour water, and Lycian rock tombs just casually sitting in the middle of town &mdash; 2,400 years old, right on the high street. Get an Airbnb or boutique hotel with a sea view (~$30&ndash;50pp/night). Entirely walkable.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Evening</div>
+      <div class="timeline-title">Harbour dinner &amp; the slowing down</div>
+      <div class="timeline-desc">Kas's harbour restaurants &mdash; fresh-caught fish, grilled prawns, meze, all at sunset looking towards the Greek island of Meis (Kastellorizo). Rooftop cocktails after. Drinks are half the price of Istanbul. This is where the trip shifts gear into something more intimate. 9 friends, warm night, harbour lights.</div>
+    </div>
+  </div>
+
+  <!-- DAY 8 -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-num">Day 8 &middot; Sat 29 Aug</span>
+      <span class="day-title">Kaputas, the Sunken City &amp; the Last Night</span>
+      <span class="day-location">Kas &amp; surrounds</span>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Early Morning</div>
+      <div class="timeline-title">Kaputas Beach</div>
+      <div class="timeline-desc">Drive 20 min to <strong>Kaputas Beach</strong> &mdash; a tiny turquoise cove wedged between two dramatic cliffs, accessed by a staircase cut into rock. Go before 9am to get a spot. The water colour is unreal &mdash; neon turquoise meeting deep blue. This is the photo everyone will use as their lock screen for the next year.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Late Morning</div>
+      <div class="timeline-title">Sea kayaking over the Sunken City of Kekova</div>
+      <div class="timeline-desc"><strong>Sea kayaking to Kekova</strong> (~$30&ndash;40pp, half day). You paddle over a <strong>2,000-year-old Lycian settlement</strong> that slipped into the sea after an earthquake. Through the crystal water you see submerged walls, staircases, doorways, foundations. It's a protected archaeological zone (no swimming), but kayaking over it is extraordinary. For a group of curious, intellectual people &mdash; this will hit differently. You're literally floating over a lost civilisation.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Afternoon</div>
+      <div class="timeline-title">Simena (Kalekoy) &mdash; the village with no roads</div>
+      <div class="timeline-desc">The tour stops at <strong>Simena</strong> &mdash; a fishing village only reachable by sea, no cars, no roads. Climb the medieval castle for panoramic views of Kekova bay. Fresh-squeezed orange juice and gozleme at a village teahouse. This is one of those places where time genuinely operates differently.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Evening</div>
+      <div class="timeline-title">The last supper &amp; the last night</div>
+      <div class="timeline-desc">Final night together. Long dinner at the harbour &mdash; take your time, order everything, make toasts. Then Kas bar street. The town is small enough you'll bump into the same people all night. Groups have been known to end up swimming in the harbour at 2am &mdash; the water is warm and the stars over the Mediterranean are insane. Make it count.</div>
+    </div>
+  </div>
+
+  <!-- DAY 9 -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-num">Day 9 &middot; Sun 30 Aug</span>
+      <span class="day-title">Last Morning &amp; Fly Home</span>
+      <span class="day-location">Kas &rarr; Antalya &rarr; Home</span>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Morning</div>
+      <div class="timeline-title">Slow morning in Kas</div>
+      <div class="timeline-desc">Turkish breakfast one last time. Swim in the harbour. Wander the backstreets. Buy ceramics or a nazar (evil eye). Note: <strong>August 30 is Victory Day</strong> in Turkey &mdash; a national holiday. Banks and post offices will be closed but restaurants and shops stay open. You might see celebrations.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Midday</div>
+      <div class="timeline-title">Drive back to Antalya</div>
+      <div class="timeline-desc">3&ndash;3.5 hours along the D400. London crew flies direct from Antalya. Mumbai/SF/LA crew take the quick 1hr hop to Istanbul and connect home from there. Drop rental cars at the airport.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">Afternoon / Evening</div>
+      <div class="timeline-title">Fly home</div>
+      <div class="timeline-desc">9 friends. 9 days. Two continents. One gulet. Countless meze plates. Generational.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- DON'T MISS -->
+  <div class="section-label">Don't Miss</div>
+  <h2>Other Things Worth Doing as a Group</h2>
+  <p style="color:#666;font-size:14px;line-height:1.7;margin-bottom:24px;">For a group that's intellectual, curious, and fun &mdash; Turkey is the perfect country. Here are experiences I'd add or substitute depending on energy levels:</p>
+
+  <div class="day-card" style="border-left:3px solid var(--gold);">
+    <div class="timeline-item" style="border:none;padding-left:0;">
+      <div class="timeline-title">Backgammon &amp; Turkish tea in Kadikoy</div>
+      <div class="timeline-desc">Find a cay bahcesi (tea garden) on the Asian side and play tavla (backgammon) for hours over endless small glasses of tea. This is what Turks do. It costs almost nothing and it's one of the best social experiences in the country. Buy a board and bring it on the trip.</div>
+    </div>
+    <div class="timeline-item" style="border:none;padding-left:0;">
+      <div class="timeline-title">Chimera (Yanartas) &mdash; the Eternal Flames</div>
+      <div class="timeline-desc">Near Olympos on the drive to Kas, natural gas seeps through rock and creates <strong>flames that have been burning for 2,500+ years</strong>. Ancient sailors used them as a lighthouse. Homer may have based the Chimera myth on them. It's a short hike up at dusk and the flames glow against the darkening sky. Genuinely eerie and profound. Free entry.</div>
+    </div>
+    <div class="timeline-item" style="border:none;padding-left:0;">
+      <div class="timeline-title">Aspendos Amphitheatre (day trip from Antalya)</div>
+      <div class="timeline-desc">The <strong>best-preserved Roman theatre in the world</strong>. Built in 155 AD, seats 15,000, and the acoustics are so perfect you can hear a coin drop on the stage from the top row. 45 min from Antalya. If your group has any interest in engineering, architecture, or ancient history &mdash; this is unmissable. ~$10 entry.</div>
+    </div>
+    <div class="timeline-item" style="border:none;padding-left:0;">
+      <div class="timeline-title">Sunrise swim at Kaputas (Day 8)</div>
+      <div class="timeline-desc">If anyone wakes up early enough, driving to Kaputas at sunrise means you'll have the entire beach to yourselves. The light hitting the cliffs at that hour is cinematic. Bring coffee in a thermos.</div>
+    </div>
+    <div class="timeline-item" style="border:none;padding-left:0;">
+      <div class="timeline-title">Day trip to Meis (Kastellorizo), Greece</div>
+      <div class="timeline-desc">From Kas, you can take a <strong>20-minute ferry to the Greek island of Meis</strong> (~$25&ndash;30 return). It's tiny, pastel-coloured, and feels like stepping into a different world. Swim in the famous Blue Grotto, eat Greek seafood, and technically add a second country to the trip. Ferries run daily in summer. You'll need your passport.</div>
+    </div>
+    <div class="timeline-item" style="border:none;padding-left:0;">
+      <div class="timeline-title">Cooking class in Istanbul or Kas</div>
+      <div class="timeline-desc">For a group that loves food, spending a morning learning to make manti (Turkish dumplings), borek, or baklava from scratch with a local cook is special. Several operators in Istanbul offer group classes (~$50&ndash;70pp). Yummy Istanbul runs one. Great if you want a morning that's active but not physically exhausting.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- BUDGET -->
+  <div class="section-label">The Numbers</div>
+  <h2>Budget Breakdown &mdash; Per Person, All-In</h2>
+  <p style="color:#666;font-size:14px;margin-bottom:24px;">$2,500 max including international flights. Based on 9 people splitting shared costs. All estimates USD.</p>
+
+  <table class="budget-table">
+    <thead><tr><th>Category</th><th>Estimate</th></tr></thead>
+    <tbody>
+      <tr><td><strong>International flights</strong><br><span style="font-size:13px;color:#888;">London ~$200&ndash;350 return multi-city<br>Mumbai ~$400&ndash;600 via Istanbul<br>SF/LA ~$650&ndash;900 via Turkish Airlines</span></td><td>$200&ndash;900</td></tr>
+      <tr><td><strong>Internal flight</strong> (IST &rarr; AYT + AYT &rarr; IST for non-London)<br><span style="font-size:13px;color:#888;">Pegasus / AJet, booked early</span></td><td>$40&ndash;100</td></tr>
+      <tr><td><strong>Accommodation</strong> (7 nights total)<br><span style="font-size:13px;color:#888;">Istanbul 3n, Antalya 2n, Kas 2n</span></td><td>$180&ndash;230</td></tr>
+      <tr><td><strong>Private gulet day charter</strong><br><span style="font-size:13px;color:#888;">Full day, crew, cook, lunch (~$1,500 total / 9)</span></td><td>$160&ndash;200</td></tr>
+      <tr><td><strong>Food &amp; drink</strong> (8 full days)<br><span style="font-size:13px;color:#888;">Istanbul ~$30&ndash;40/day, Antalya/Kas ~$25&ndash;35/day</span></td><td>$250&ndash;320</td></tr>
+      <tr><td><strong>Food tour + Hammam</strong><br><span style="font-size:13px;color:#888;">Private food tour (~$90pp) + hammam (~$50pp)</span></td><td>$120&ndash;160</td></tr>
+      <tr><td><strong>Kekova kayak + entries + transport</strong><br><span style="font-size:13px;color:#888;">Kayak tour, Basilica Cistern, ferries, taxis, etc.</span></td><td>$60&ndash;90</td></tr>
+      <tr><td><strong>Car rental</strong> (2&ndash;3 cars, 3 days split)<br><span style="font-size:13px;color:#888;">~$30/day per car, fuel included</span></td><td>$25&ndash;35</td></tr>
+      <tr><td><strong>Nightlife</strong> (8 nights)<br><span style="font-size:13px;color:#888;">Bars, Club Inferno, late-night eats</span></td><td>$120&ndash;200</td></tr>
+    </tbody>
+  </table>
+
+  <div class="budget-total">
+    <div>
+      <div class="label">Estimated Total Per Person (incl. international flights)</div>
+    </div>
+    <div class="amount">$1,500 &ndash; $2,300</div>
+  </div>
+
+  <p style="color:#666;font-size:14px;margin-top:24px;line-height:1.7;">
+    <strong>London crew</strong> will be at the lower end (~$1,500&ndash;1,700) thanks to cheap direct flights. <strong>Mumbai crew</strong> in the middle (~$1,700&ndash;2,000). <strong>SF/LA crew</strong> at the higher end (~$2,000&ndash;2,300) due to transatlantic flights &mdash; but still comfortably under $2,500 with room for shopping, water sports, the Meis day trip, or nicer dinners.
+  </p>
+  <p style="color:#666;font-size:14px;margin-top:12px;line-height:1.7;">
+    Turkey is incredibly good value. A proper sit-down dinner with drinks: $15&ndash;20pp. A beer: $3&ndash;4. A taxi across Antalya: $5&ndash;8. This budget leaves genuine headroom.
+  </p>
+
+  <div class="divider"></div>
+
+  <!-- BOOKING -->
+  <div class="section-label">Action Items</div>
+  <h2>Booking Checklist</h2>
+  <ul class="checklist">
+    <li><strong>International flights</strong> &mdash; everyone books their own. Fly INTO Istanbul (IST). Fly OUT of Antalya (AYT) or Istanbul (IST). Multi-city booking. <span class="check-priority">Book Now</span></li>
+    <li><strong>Istanbul Airbnbs</strong> (2x apartments in Karakoy/Galata, 3 nights: 22&ndash;25 Aug) <span class="check-priority">Book Now</span></li>
+    <li><strong>Internal flight: Istanbul &rarr; Antalya</strong> (25 Aug AM) &mdash; Pegasus/AJet <span class="check-priority">Book Now</span></li>
+    <li><strong>Private gulet day charter</strong> (26 Aug) &mdash; KaterBlue, GetMyBoat, or direct operators. Mention vegetarian for onboard cook. <span class="check-priority">Book Soon</span></li>
+    <li><strong>Food tour Istanbul</strong> &mdash; Culinary Backstreets or Yummy Istanbul, 23 Aug. Mention vegetarian. <span class="check-priority">Book Soon</span></li>
+    <li><strong>Hammam</strong> &mdash; Cagaloglu or Kilic Ali Pasa, 23 Aug afternoon. Book online.</li>
+    <li><strong>Antalya accommodation</strong> (Kaleici boutique hotel, 2 nights: 25&ndash;27 Aug)</li>
+    <li><strong>Kas accommodation</strong> (Airbnb or pension, 2 nights: 27&ndash;29 Aug)</li>
+    <li><strong>Car rental</strong> (pick up Antalya 27 Aug late AM, drop at AYT airport 29 Aug)</li>
+    <li><strong>Kekova sea kayak</strong> &mdash; book through local Kas operators, 28 Aug</li>
+    <li><strong>Return flights for Mumbai/SF/LA crew:</strong> Antalya &rarr; Istanbul (30 Aug, early) + Istanbul &rarr; home</li>
+    <li><strong>Group WhatsApp</strong> &mdash; share this doc, collect passport details, set up Splitwise</li>
+  </ul>
+
+  <div style="margin-top:40px;padding:32px;background:linear-gradient(135deg,#FFF8ED,#FDF5E6);border-radius:16px;text-align:center;">
+    <div style="font-family:'Playfair Display',serif;font-size:24px;margin-bottom:8px;">It's going to be generational.</div>
+    <div style="font-size:14px;color:#888;">9 friends, 4 cities of origin, 2 continents, 1 gulet, 0 hot air balloons.</div>
+  </div>
+</div>
+
+<div class="footer">
+  <h2>&#127481;&#127479;</h2>
+  <p>Istanbul &middot; Antalya &middot; Kas &mdash; August 2026</p>
+</div>
+
+</body>
+</html>
